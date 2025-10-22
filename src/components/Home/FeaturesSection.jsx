@@ -1,25 +1,34 @@
 import { useNavigate } from "react-router-dom";
+import {
+  DiamondIcon,
+  LeafIcon,
+  TrophyIcon,
+  ArrowRightIcon
+} from "../../components/Icons.jsx"; // Adjust import path as needed
 
 const FeaturesSection = () => {
   const navigate = useNavigate();
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const features = [
     {
-      icon: "💎",
+      icon: <DiamondIcon className="w-8 h-8" />,
       title: "100% Pure Quality",
       description: "Direct from Himalayan mines, no additives or chemicals",
       color: "bg-rose-50",
       iconColor: "text-rose-500"
     },
     {
-      icon: "🌿",
+      icon: <LeafIcon className="w-8 h-8" />,
       title: "Rich in Minerals",
       description: "Contains 84+ natural minerals essential for your body",
       color: "bg-green-50",
       iconColor: "text-green-500"
     },
     {
-      icon: "🏆",
+      icon: <TrophyIcon className="w-8 h-8" />,
       title: "Award-Winning Taste",
       description: "Enhances the flavor of every dish with its unique profile",
       color: "bg-amber-50",
@@ -29,6 +38,7 @@ const FeaturesSection = () => {
 
   const handleExploreProducts = () => {
     navigate('/products');
+    handleScrollToTop();
   };
 
   return (
@@ -53,7 +63,9 @@ const FeaturesSection = () => {
             <div key={index} className="group relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 transform hover:-translate-y-2">
               {/* Feature Icon */}
               <div className={`w-16 h-16 ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <span className="text-3xl">{feature.icon}</span>
+                <div className={feature.iconColor}>
+                  {feature.icon}
+                </div>
               </div>
               
               {/* Feature Title */}
@@ -72,22 +84,10 @@ const FeaturesSection = () => {
         <div className="text-center mt-16">
           <button 
             onClick={handleExploreProducts} 
-            className="inline-flex items-center bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+            className="group inline-flex items-center bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
           >
             Explore Our Products
-            <svg 
-              className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                strokeWidth={2} 
-                d="M14 5l7 7m0 0l-7 7m7-7H3" 
-              />
-            </svg>
+            <ArrowRightIcon className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </div>

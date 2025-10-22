@@ -55,7 +55,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + item.totalPrice, 0);
+  const cartTotal = cartItems.reduce((total, item) => total + (item.totalPrice || item.price * item.quantity), 0);
 
   return (
     <CartContext.Provider value={{

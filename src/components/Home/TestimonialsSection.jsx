@@ -198,36 +198,6 @@ const TestimonialsSection = () => {
             </svg>
           </button>
         </div>
-
-        {/* Trust Badges */}
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-          <div className="text-center bg-white rounded-2xl p-4 shadow-lg border border-green-100 transform hover:scale-105 transition duration-300">
-            <div className="text-2xl md:text-3xl font-bold text-green-600 mb-1">10K+</div>
-            <div className="text-gray-600 font-medium text-sm">Happy Families</div>
-          </div>
-          <div className="text-center bg-white rounded-2xl p-4 shadow-lg border border-green-100 transform hover:scale-105 transition duration-300">
-            <div className="text-2xl md:text-3xl font-bold text-green-600 mb-1">4.9/5</div>
-            <div className="text-gray-600 font-medium text-sm">Average Rating</div>
-          </div>
-          <div className="text-center bg-white rounded-2xl p-4 shadow-lg border border-green-100 transform hover:scale-105 transition duration-300">
-            <div className="text-2xl md:text-3xl font-bold text-green-600 mb-1">98%</div>
-            <div className="text-gray-600 font-medium text-sm">Recommend Us</div>
-          </div>
-          <div className="text-center bg-white rounded-2xl p-4 shadow-lg border border-green-100 transform hover:scale-105 transition duration-300">
-            <div className="text-2xl md:text-3xl font-bold text-green-600 mb-1">14+</div>
-            <div className="text-gray-600 font-medium text-sm">Years Trusted</div>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center mt-12">
-          <p className="text-gray-600 mb-6 text-lg">
-            Join thousands of satisfied customers across Pakistan
-          </p>
-          <button className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
-            🛒 Shop Premium Salt Now
-          </button>
-        </div>
       </div>
 
       {/* Custom Styles */}
