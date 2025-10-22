@@ -9,6 +9,9 @@ import Contact from "./pages/Contact";
 import Products from "./pages/Products";
 import SingleProduct from "./pages/SingleProduct"; // Add this import
 import Cart from "./pages/Cart"; // We'll create this next
+import OrderPage from "./pages/OrderPage";
+import PaymentPage from "./components/PaymentPage";
+import OrderSuccessPage from "./components/OrderSuccessPage";
 
 const App = () => {
   return (
@@ -24,6 +27,9 @@ const App = () => {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/products" element={<Products />} />
+              <Route path="/order" element={<OrderPage />} />
+              <Route path="/payment" element={<PaymentPage />} />
+              <Route path="/order-success" element={<OrderSuccessPage />} />
               <Route path="/product/:id" element={<SingleProduct />} />{" "}
               {/* Add this route */}
               <Route path="/cart" element={<Cart />} /> {/* Add cart route */}

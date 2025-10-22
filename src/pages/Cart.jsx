@@ -123,9 +123,12 @@ const Cart = () => {
                 </div>
               </div>
 
-              <button className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold transition duration-300 mb-3">
+              <Link 
+                to="/payment"
+                className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold transition duration-300 mb-3 text-center block"
+              >
                 Proceed to Checkout
-              </button>
+              </Link>
               
               <Link 
                 to="/products"

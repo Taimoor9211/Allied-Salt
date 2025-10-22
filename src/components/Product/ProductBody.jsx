@@ -319,6 +319,9 @@ const ProductBody = () => {
     const handleAddToCart = () => {
       addToCart(product, product.weight, 1);
     };
+    const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
     return (
       <div className="group bg-white rounded-lg sm:rounded-xl lg:rounded-2xl shadow-md sm:shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border border-green-100 w-full">
@@ -379,6 +382,7 @@ const ProductBody = () => {
             </button>
             <Link
               to={`/product/${product.id}`}
+              onClick={handleScrollToTop}
               className="w-12 border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white rounded-lg font-semibold text-sm transition-all duration-300 flex items-center justify-center group/view"
             >
               <EyeIcon className="w-4 h-4 transition-transform duration-300 group-hover/view:scale-110" />

@@ -1,9 +1,21 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
+  const [orders, setOrders] = useState([]);
+
+  // Load orders from localStorage on component mount
+  useEffect(() => {
+    const savedOrders = JSON.parse(localStorage.getItem('alliedSaltOrders')) || [];
+    setOrders(savedOrders);
+  }, []);
+
+  // Save orders to localStorage whenever orders change
+  useEffect(() => {
+    localStorage.setItem('alliedSaltOrders', JSON.stringify(orders));
+  }, [orders]);
 
   const addToCart = (product, weight = "1kg", quantity = 1) => {
     setCartItems(prev => {
@@ -54,8 +66,59 @@ export const CartProvider = ({ children }) => {
     setCartItems([]);
   };
 
+  // Order management functions
+  const createOrder = (orderData) => {
+    const newOrder = {
+      ...orderData,
+      id: `ALLIED-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      date: new Date().toISOString(),
+      status: 'ordered',
+      tracking: [
+        { 
+          status: 'ordered', 
+          date: new Date().toLocaleString('en-PK'), 
+          description: 'Order placed successfully' 
+        }
+      ]
+    };
+
+    setOrders(prev => [newOrder, ...prev]);
+    return newOrder;
+  };
+
+  const updateOrderStatus = (orderId, newStatus) => {
+    setOrders(prev =>
+      prev.map(order =>
+        order.id === orderId
+          ? {
+              ...order,
+              status: newStatus,
+              tracking: [
+                ...order.tracking,
+                {
+                  status: newStatus,
+                  date: new Date().toLocaleString('en-PK'),
+                  description: getStatusDescription(newStatus)
+                }
+              ]
+            }
+          : order
+      )
+    );
+  };
+
+  const getStatusDescription = (status) => {
+    switch (status) {
+      case 'confirmed': return 'Order confirmed by seller';
+      case 'packed': return 'Order packed and ready for dispatch';
+      case 'shipped': return 'Order shipped via courier';
+      case 'delivered': return 'Order delivered successfully';
+      default: return 'Status updated';
+    }
+  };
+
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + (item.totalPrice || item.price * item.quantity), 0);
+  const cartTotal = cartItems.reduce((total, item) => total + item.totalPrice, 0);
 
   return (
     <CartContext.Provider value={{
@@ -65,7 +128,10 @@ export const CartProvider = ({ children }) => {
       updateQuantity,
       clearCart,
       cartCount,
-      cartTotal
+      cartTotal,
+      orders,
+      createOrder,
+      updateOrderStatus
     }}>
       {children}
     </CartContext.Provider>
